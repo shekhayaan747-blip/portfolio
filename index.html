@@ -567,6 +567,160 @@ footer{
 .proj-media+.proj-media{margin-top:20px}
 a.proj-link{text-decoration:none;cursor:pointer}
 a.proj-link:hover,a.proj-link:focus-visible{color:var(--accent);transform:translate(3px,-3px)}
+
+/* ===== v2 layout: strip, office jobs, bento ===== */
+.x-strip{background:#0d0d0d;border-block:1px solid var(--border);overflow:hidden;padding:18px 0}
+.x-strip-track{display:flex;gap:48px;width:max-content;animation:xslide 32s linear infinite;font-family:'Syne',sans-serif;font-weight:700;font-size:22px;color:#3a3a3a;text-transform:uppercase;white-space:nowrap}
+.x-strip:hover .x-strip-track{animation-play-state:paused}
+.x-strip span:nth-child(3n){color:var(--accent)}
+@keyframes xslide{to{transform:translateX(-50%)}}
+.x-exp{background:#0b1220;color:#eee;padding:clamp(64px,8vw,100px) 0;transition:background .9s ease}
+.x-exp[data-tone="2"]{background:#1a0f14}.x-exp[data-tone="3"]{background:#0d1a14}
+.x-exp-grid{display:grid;grid-template-columns:270px 1fr;gap:56px}
+.x-side{position:sticky;top:90px;align-self:start}
+.x-eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#888;margin-bottom:10px}
+.x-side h2{font-family:'Syne',sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.1;font-size:clamp(26px,2.8vw,36px);color:#fff}
+.x-side-note{color:#a8a8a8;font-size:14px;margin-top:14px;line-height:1.7}
+.x-years{margin-top:28px;border-left:2px solid rgba(255,255,255,.14);padding-left:18px;display:grid;gap:14px;font-size:13px;color:#8a8a8a}
+.x-years div{transition:color .3s,transform .35s cubic-bezier(.2,0,0,1)}
+.x-years div.now{color:var(--accent);transform:translateX(6px)}
+.x-years b{font-family:'Syne',sans-serif;display:block}
+.x-card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:28px;margin-bottom:20px;color:#e6e6e6}
+.x-card li b{color:#fff}
+.x-card.feature{background:rgba(255,255,255,.08);border-color:rgba(232,255,71,.35)}
+.x-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.x-card h3{font-family:'Syne',sans-serif;font-size:21px;line-height:1.25}
+.x-co{font-size:14px;opacity:.7;margin-top:3px}
+.x-card ul{margin:16px 0 0 18px;font-size:14px;line-height:1.7}
+.x-card li{margin-bottom:6px}
+.x-card.feature li{color:#d6d6d0}
+.x-card.feature li b{color:var(--accent)}
+.x-pill{font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:5px 11px;border-radius:99px;border:1px solid currentColor;height:fit-content;color:#999}
+.x-card.feature .x-pill{color:var(--accent)}
+
+.x-proj{padding:clamp(64px,8vw,100px) 0}
+.x-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.x-head h2{font-family:'Syne',sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.1;font-size:clamp(28px,4vw,46px)}
+.x-hint{color:var(--muted);font-size:13px;max-width:280px}
+.x-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.x-chip{font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:99px;border:1px solid currentColor;width:fit-content;position:relative;z-index:2}
+.x-c-ai{color:var(--accent)}.x-c-audit{color:#7DB2FF}.x-c-redesign{color:#FF8A78}
+.x-bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.x-tile{background:#111;border:1px solid var(--border);border-radius:18px;padding:24px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:220px;transition:border-color .25s,transform .35s cubic-bezier(.2,0,0,1)}
+.x-tile::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),var(--glow,rgba(255,255,255,.08)),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:1}
+.x-tile:hover::before{opacity:1}.x-tile:hover{transform:translateY(-3px)}
+.x-tile h3{font-family:'Syne',sans-serif;font-size:20px;line-height:1.2;margin:10px 0 6px;position:relative;z-index:2}
+.x-tile p{font-size:13px;color:#aaa;position:relative;z-index:2}
+.x-arrow{position:absolute;top:18px;right:20px;font-size:22px;text-decoration:none;z-index:4;transition:transform .3s cubic-bezier(.2,0,0,1)}
+.x-tile:hover .x-arrow{transform:translate(4px,-4px)}
+.x-ai{border-color:#5a6410;--glow:rgba(232,255,71,.16)}.x-ai:hover{border-color:var(--accent)}
+.x-audit{border-color:#26416b;--glow:rgba(125,178,255,.18)}.x-audit:hover{border-color:#7DB2FF}
+.x-redesign{border-color:#6b3a33;--glow:rgba(255,138,120,.18)}.x-redesign:hover{border-color:#FF8A78}
+.x-big{grid-column:span 4;grid-row:span 2;min-height:640px;background:#0b0b0b}
+.x-vid{position:absolute!important;top:0;left:0;width:100%!important;height:auto!important;aspect-ratio:16/9;object-fit:contain;border:0!important;border-radius:0!important;opacity:.95;background:#000}
+.x-shade{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(180deg,rgba(11,11,11,0) 0%,rgba(11,11,11,.92) 62%)}
+.x-stat{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(30px,5vw,64px);color:var(--accent);line-height:1;position:relative;z-index:2;margin-top:12px;font-variant-numeric:tabular-nums}
+.x-small{grid-column:span 2;min-height:290px;justify-content:flex-end;padding-top:130px}
+.x-big+.x-small{grid-column:span 2}
+.x-third{grid-column:span 2;min-height:290px;padding-top:130px}
+/* audit tile animations (blue, CSS only, 6s loops) */
+.ca{display:grid;gap:9px;right:24px}
+.car{display:grid;grid-template-columns:10px 1fr 22px;gap:10px;align-items:center;position:relative}
+.car i{width:10px;height:10px;border-radius:3px;background:#26416b}
+.car b{height:7px;border-radius:4px;background:#1b2c4a;width:calc(55% + var(--i)*15%)}
+.car em{position:absolute;right:0;font-style:normal;font-size:12px;font-weight:700;opacity:0}
+.car .no{color:#FF8A78;animation:xno 6s linear infinite;animation-delay:calc(var(--i)*.5s)}
+.car .ok{color:#7DB2FF;animation:xok 6s linear infinite;animation-delay:calc(var(--i)*.5s)}
+@keyframes xno{0%,6%{opacity:0}10%,30%{opacity:1}34%,100%{opacity:0}}
+@keyframes xok{0%,34%{opacity:0;transform:scale(.4)}40%,86%{opacity:1;transform:none}94%,100%{opacity:0}}
+.scan{position:absolute;left:-6px;right:-6px;top:0;height:2px;background:#7DB2FF;box-shadow:0 0 12px #7DB2FF;animation:xscan 6s cubic-bezier(.4,0,.2,1) infinite;opacity:.8}
+@keyframes xscan{0%{top:-4px;opacity:0}6%{opacity:.9}32%{top:84px}36%,100%{top:84px;opacity:0}}
+.pdk{display:grid;gap:10px;right:24px}
+.pdr{display:grid;grid-template-columns:34% 1fr;gap:12px;align-items:center}
+.pdr b{height:7px;border-radius:4px;background:#1b2c4a}
+.pdr span{height:16px;border:1px dashed #26416b;border-radius:5px;position:relative;overflow:hidden}
+.pdr u{position:absolute;inset:0;background:linear-gradient(90deg,#2d5aa8,#7DB2FF);transform:scaleX(0);transform-origin:left;animation:xpd 6s cubic-bezier(.2,0,0,1) infinite;animation-delay:calc(var(--i)*.7s)}
+.pdr em{position:absolute;right:6px;top:0;font-style:normal;font-size:11px;line-height:16px;color:#08101f;font-weight:700;opacity:0;animation:xpdt 6s linear infinite;animation-delay:calc(var(--i)*.7s)}
+@keyframes xpd{0%,6%{transform:scaleX(0)}28%,84%{transform:scaleX(1)}96%,100%{transform:scaleX(0)}}
+@keyframes xpdt{0%,26%{opacity:0}32%,84%{opacity:1}92%,100%{opacity:0}}
+.sa{display:flex;align-items:center;gap:18px}
+.sa svg{transform:rotate(-90deg);flex:none}
+.sa .trk,.sa .ring{fill:none;stroke-width:6}
+.sa .trk{stroke:#1b2c4a}
+.sa .ring{stroke:#7DB2FF;stroke-linecap:round;stroke-dasharray:163;stroke-dashoffset:163;animation:xring 6s cubic-bezier(.2,0,0,1) infinite}
+@keyframes xring{0%,6%{stroke-dashoffset:163}40%,84%{stroke-dashoffset:22}96%,100%{stroke-dashoffset:163}}
+.sal{display:grid;gap:11px;flex:1}
+.sal div{display:flex;gap:9px;align-items:center}
+.sal i{width:9px;height:9px;border-radius:50%;background:#26416b;animation:xdot 6s linear infinite;animation-delay:calc(var(--i)*.8s)}
+.sal b{height:7px;border-radius:4px;background:#1b2c4a;flex:1;max-width:calc(60% + var(--i)*12%)}
+@keyframes xdot{0%,10%{background:#26416b}20%,84%{background:#7DB2FF;box-shadow:0 0 8px #7DB2FF}96%,100%{background:#26416b;box-shadow:none}}
+.x-half{grid-column:span 3;min-height:340px}
+.x-wide{grid-column:span 6;padding:0;flex-direction:row;min-height:320px}
+.x-txt{padding:28px;flex:1;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.x-shots{flex:1.4;padding:16px;display:flex;align-items:center}
+.x-shots .proj-media,.x-fill .proj-media{margin:0;max-width:none;width:100%}
+.x-fill{position:relative;margin:-8px -8px 16px}
+.x-fill .proj-media{margin:0}
+.x-fill .proj-media figcaption{display:none}
+.x-half{justify-content:flex-start}
+.x-half .x-arrow{top:26px;right:28px}
+
+/* Product Builder + PDP Block Builder animations (CSS only) */
+.x-anim{position:absolute;top:22px;left:24px;right:60px;height:90px;z-index:1;pointer-events:none}
+.pb-gtin{font:500 11px/1 ui-monospace,Consolas,monospace;color:var(--accent);border:1px solid #5a6410;border-radius:6px;padding:7px 10px;width:fit-content}
+.pb-gtin i{display:inline-block;width:6px;height:11px;background:var(--accent);margin-left:3px;vertical-align:-2px;animation:xblink 1s steps(1) infinite}
+@keyframes xblink{50%{opacity:0}}
+.pb-rows{margin-top:12px;display:grid;gap:7px;width:58%}
+.pb-row{height:6px;border-radius:4px;background:#1f2a05;overflow:hidden}
+.pb-row b{display:block;height:100%;width:0;background:var(--accent);animation:xfill 6s cubic-bezier(.2,0,0,1) infinite;animation-delay:var(--d)}
+@keyframes xfill{0%,8%{width:0}34%,86%{width:100%}100%{width:0}}
+.pb-card{position:absolute;right:0;top:0;width:78px;height:86px;border:1px solid #5a6410;border-radius:10px;background:#141a03;padding:8px;animation:xcard 6s cubic-bezier(.2,0,0,1) infinite}
+.pb-card em{display:block;height:36px;border-radius:6px;background:linear-gradient(135deg,#3a4508,#7a8f10)}
+.pb-card u{display:block;height:5px;border-radius:3px;background:#3a4508;margin-top:7px;width:80%}
+.pb-card u+u{width:55%}
+@keyframes xcard{0%,40%{opacity:0;transform:translateY(10px) scale(.92)}56%,88%{opacity:1;transform:none}100%{opacity:0}}
+.pdp{display:grid;grid-template-columns:1fr 1.1fr;gap:8px;grid-template-rows:38px 38px}
+.pdp .blk{border:1px solid #5a6410;border-radius:8px;background:linear-gradient(90deg,#141a03,#1b2304);animation:xblk 6s cubic-bezier(.2,0,0,1) infinite;opacity:0}
+.pdp .c{grid-column:span 2}
+.pdp .b{animation-delay:.7s}.pdp .c{animation-delay:1.4s}
+@keyframes xblk{0%{opacity:0;transform:translateY(14px)}14%,82%{opacity:1;transform:none}100%{opacity:0}}
+
+@media(max-width:860px){
+  .x-exp-grid{grid-template-columns:1fr;gap:28px}.x-side{position:static}
+  .x-bento{grid-template-columns:1fr}
+  .x-bento>.x-tile{grid-column:1 / -1!important;grid-row:auto!important;min-width:0}
+  .x-wide{flex-direction:column}.x-big{min-height:380px}
+}
+@media(prefers-reduced-motion:reduce){
+  .x-strip-track{animation:none}
+  .pb-row b{animation:none;width:100%}.pb-card,.pdp .blk{animation:none;opacity:1}.pb-gtin i{animation:none}
+  .car .no,.scan{animation:none;opacity:0}.car .ok,.pdr em{animation:none;opacity:1}.pdr u{animation:none;transform:none}.sa .ring{animation:none;stroke-dashoffset:22}.sal i{animation:none;background:#7DB2FF}
+}
+
+.cvm{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.72);backdrop-filter:blur(6px)}
+.cvm.on{display:flex}
+.cvm-box{max-width:440px;width:100%;background:#111;border:1px solid var(--accent);border-radius:20px;padding:34px 30px;text-align:center;animation:cvpop .4s cubic-bezier(.2,0,0,1)}
+@keyframes cvpop{from{opacity:0;transform:translateY(16px) scale(.96)}}
+.cvm-box .e{font-size:40px;margin-bottom:6px}
+.cvm-box h3{font-family:'Syne',sans-serif;font-size:24px;line-height:1.2;margin-bottom:12px;color:#fff}
+.cvm-box p{color:#b5b5b5;font-size:15px;line-height:1.65;margin-bottom:22px}
+.cvm-x{display:block;margin:14px auto 0;background:none;border:0;color:#777;font-size:13px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.cvm-box{animation:none}}
+
+#what,#process,.x-exp,.x-proj,#skills,#contact{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw,72px)!important}
+#what>.wrap,#skills>.wrap,#contact>.wrap{padding-top:0!important;padding-bottom:0!important}
+#counters{padding:clamp(24px,3vw,40px) 0}
+.counter-cell{padding:clamp(20px,2.6vw,32px) clamp(20px,2.6vw,32px)}
+.process-head{margin-bottom:36px}
+.x-head{margin-bottom:28px}
+@media(max-width:860px){
+  .process-head{margin-bottom:22px}
+  .step{padding:18px 20px!important}
+  .step-num{margin-bottom:8px!important}
+  .step-title{margin-bottom:6px!important}
+  .counter-cell{padding:18px 20px!important}
+  .x-exp-grid{gap:20px}
+}
 </style>
 </head>
 <body>
@@ -633,35 +787,8 @@ a.proj-link:hover,a.proj-link:focus-visible{color:var(--accent);transform:transl
   </div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee-section">
-  <div class="marquee-track" id="mq">
-    <div class="marquee-item">Ecommerce Strategy</div>
-    <div class="marquee-item">CRO & A/B Testing</div>
-    <div class="marquee-item">Shopify</div>
-    <div class="marquee-item">Algolia Search</div>
-    <div class="marquee-item">Google Ads</div>
-    <div class="marquee-item">SEO</div>
-    <div class="marquee-item">GA4</div>
-    <div class="marquee-item">Amazon Marketplace</div>
-    <div class="marquee-item">AI Automation</div>
-    <div class="marquee-item">UX Optimisation</div>
-    <div class="marquee-item">Meta Ads</div>
-    <div class="marquee-item">Product Merchandising</div>
-    <div class="marquee-item">Ecommerce Strategy</div>
-    <div class="marquee-item">CRO & A/B Testing</div>
-    <div class="marquee-item">Shopify</div>
-    <div class="marquee-item">Algolia Search</div>
-    <div class="marquee-item">Google Ads</div>
-    <div class="marquee-item">SEO</div>
-    <div class="marquee-item">GA4</div>
-    <div class="marquee-item">Amazon Marketplace</div>
-    <div class="marquee-item">AI Automation</div>
-    <div class="marquee-item">UX Optimisation</div>
-    <div class="marquee-item">Meta Ads</div>
-    <div class="marquee-item">Product Merchandising</div>
-  </div>
-</div>
+<!-- TOOLS -->
+<div class="x-strip" aria-hidden="true"><div class="x-strip-track"><span>Shopify</span><span>Algolia Search</span><span>three.js</span><span>Python</span><span>GA4</span><span>Search Console</span><span>AI Automation</span><span>SEO</span><span>HTML / CSS</span><span>Playwright</span><span>Google Ads</span><span>Product Merchandising</span><span>Shopify</span><span>Algolia Search</span><span>three.js</span><span>Python</span><span>GA4</span><span>Search Console</span><span>AI Automation</span><span>SEO</span><span>HTML / CSS</span><span>Playwright</span><span>Google Ads</span><span>Product Merchandising</span></div></div>
 
 <!-- WHAT I DO -->
 <section id="what">
@@ -673,7 +800,7 @@ a.proj-link:hover,a.proj-link:focus-visible{color:var(--accent);transform:transl
       </div>
       <div class="r d2">
         <div class="what-body">
-          <p>I work with a 50K+ SKU online catalogue and 20+ brand partners, and I use AI to build the tools and automations the work needs. I look for what is slow or broken in how products are built, found, presented and sold, then build the tool or process that fixes it.</p>
+          <p>I've been working since I was 17, and these days I work with a 50K+ SKU online catalogue and 20+ brand partners, and I use AI to build the tools and automations the work needs. I look for what is slow or broken in how products are built, found, presented and sold, then build the tool or process that fixes it.</p>
           <p>That includes being part of a Shopify migration that held 3M weekly visits without losing traffic, working on a launch that brought in approx. €1.1M in 42 hours, and building AI tools that take hours of manual catalogue work down to minutes.</p>
         </div>
         <div class="what-facts">
@@ -708,98 +835,10 @@ a.proj-link:hover,a.proj-link:focus-visible{color:var(--accent);transform:transl
 </section>
 
 <!-- EXPERIENCE -->
-<section id="experience">
-  <div class="wrap" style="padding-top:clamp(64px,8vw,100px);padding-bottom:clamp(64px,8vw,100px);">
-    <p class="sec-eyebrow r">Work history</p>
-    <div class="exp-rows">
-
-      <div class="exp-row r">
-        <div>
-          <div class="exp-num">01</div>
-          <div class="exp-period">Jan 2026 - Present</div>
-          <div class="exp-city">Dublin</div>
-        </div>
-        <div class="exp-main">
-          <div class="exp-role">E-commerce Merchandiser, Computers &amp; Electronics</div>
-          <div class="exp-co">Harvey Norman</div>
-          <div class="wins">
-            <div class="win"><span>Work with <b>20+ brand partners</b> including Samsung, Apple, HP, Google and Lenovo across a catalogue of <b>50K+ active SKUs</b></span></div>
-            <div class="win"><span><b>Project Midnight (Shopfront to Shopify):</b> part of the replatform team. The live site kept trading with <b>no loss of traffic across ~3M weekly visits</b>, backed by <b>300+</b> UI/UX, search, logistics, inventory and internal-system tests</span></div>
-            <div class="win"><span><b>Site search:</b> tested on-site search against <b>7,000+ queries</b> during the migration, then built an API-driven audit that scores <b>30-40K search terms</b> in a single run for category fit and ranking</span></div>
-            <div class="win"><span><b>Launches:</b> led content for the iPhone 18 (<b>~€1.1M in the first 42 hours</b>) and Galaxy S26 (~€20K in 42 hours), with promotional banners, custom widgets and product descriptions built for each</span></div>
-            <div class="win"><span><b>Product pages:</b> design and ship custom HTML/CSS description blocks for Flashforge, Insta360, Instax, WHOOP, Nex and ROG ranges and for Acer, HP, Lenovo, ASUS and Gigabyte laptop launches; leading the project to optimise body HTML across the whole site</span></div>
-            <div class="win"><span>Brought in the promotions application that powers every discount and promotion across Harvey Norman Ireland</span></div>
-            <div class="win"><span>Build AI tools that remove manual catalogue work (Product Builder, Hawkeye, Category Auditor: see Projects)</span></div>
-            <div class="win"><span>Promoted from contract to full-time within two months</span></div>
-          </div>
-          <div class="chips"><span class="chip">Shopify</span><span class="chip">Merchandising</span><span class="chip">Site Search</span><span class="chip">Replatforming</span><span class="chip">Product Launches</span><span class="chip">PDP/PLP</span><span class="chip">Agency Management</span></div>
-        </div>
-        <div class="exp-arrow">↗</div>
-      </div>
-
-      <div class="exp-row r">
-        <div>
-          <div class="exp-num">02</div>
-          <div class="exp-period">Jan - May 2025</div>
-          <div class="exp-city">Dublin</div>
-        </div>
-        <div class="exp-main">
-          <div class="exp-role">Account Manager, E-commerce &amp; SEO</div>
-          <div class="exp-co">Castle Kevin Digital</div>
-          <div class="exp-desc">Revamped the agency's website on WordPress, from full audit through wireframes, page layouts and content. Ran front-end, back-end and technical SEO with Search Console and GA4.</div>
-          <div class="wins">
-            <div class="win"><span><b>+34%</b> organic traffic</span></div>
-            <div class="win"><span><b>+17%</b> lead submissions</span></div>
-            <div class="win"><span>Optimised product descriptions across <b>150+ SKUs</b> and built Mailchimp email retargeting flows for an e-commerce client</span></div>
-          </div>
-          <div class="chips"><span class="chip">SEO</span><span class="chip">GA4</span><span class="chip">WordPress</span><span class="chip">Mailchimp</span></div>
-        </div>
-        <div class="exp-arrow">↗</div>
-      </div>
-
-      <div class="exp-row r d1">
-        <div>
-          <div class="exp-num">03</div>
-          <div class="exp-period">Jun 2023 - May 2024</div>
-          <div class="exp-city">Mumbai</div>
-        </div>
-        <div class="exp-main">
-          <div class="exp-role">Marketing Communications Specialist</div>
-          <div class="exp-co">Nano Quinn</div>
-          <div class="exp-desc">Developed growth strategy for a B2B nanotechnology brand: SEO overhaul, Google Ads lead generation and the e-commerce launch pipeline.</div>
-          <div class="wins">
-            <div class="win"><span>Search rankings: <b>page 30 to the top 3</b> within a month</span></div>
-            <div class="win"><span><b>5-6 qualified B2B leads a day</b>, including enterprise accounts such as Indian Navy, Asian Paints, Tata Steel and Reliance Industries</span></div>
-            <div class="win"><span>Launched the e-commerce pipeline for new products (Surface Cleaner) through Amazon, Blinkit and Zepto</span></div>
-          </div>
-          <div class="chips"><span class="chip">Technical SEO</span><span class="chip">Google Ads</span><span class="chip">Lead Generation</span><span class="chip">Amazon</span></div>
-        </div>
-        <div class="exp-arrow">↗</div>
-      </div>
-
-      <div class="exp-row r d2">
-        <div>
-          <div class="exp-num">04</div>
-          <div class="exp-period">Jan - May 2023</div>
-          <div class="exp-city">Mumbai</div>
-        </div>
-        <div class="exp-main">
-          <div class="exp-role">Marketing E-commerce Executive</div>
-          <div class="exp-co">Gokyo</div>
-          <div class="exp-desc">Designed and launched the D2C Shopify store. Conversion work on cart and checkout, Amazon Marketplace listings and Google Ads.</div>
-          <div class="wins">
-            <div class="win"><span><b>+42%</b> monthly revenue growth in its first quarter</span></div>
-            <div class="win"><span>Average order value <b>+12%</b> and cart drop-offs <b>-10%</b> via cross-sell/upsell widgets</span></div>
-            <div class="win"><span>9% CTR and 3.5x ROAS on Google Ads (Search and Shopping)</span></div>
-          </div>
-          <div class="chips"><span class="chip">Shopify</span><span class="chip">Amazon</span><span class="chip">Google Ads</span><span class="chip">CRO</span></div>
-        </div>
-        <div class="exp-arrow">↗</div>
-      </div>
-
-    </div>
-  </div>
-</section>
+<section id="experience" class="x-exp"><div class="wrap x-exp-grid"><aside class="x-side r"><p class="x-eyebrow">Experience</p><h2>Proper<br>office jobs</h2><p class="x-side-note">Where the work happened. I've been working since I was 17, but these three are my favourites.</p><div class="x-years"><div data-for="x-r1" class="now"><b>2026 - now</b><span>Harvey Norman</span></div><div data-for="x-r2"><b>2025</b><span>Castle Kevin Digital</span></div><div data-for="x-r3"><b>2023 - 24</b><span>Nano Quinn</span></div></div></aside><div><article class="x-card feature r" id="x-r1"><div class="x-meta"><div><h3>E-commerce Merchandiser, Computers &amp; Electronics</h3><div class="x-co">Harvey Norman · Dublin · Jan 2026 - Present</div></div><span class="x-pill">Work</span></div><ul><li>Work with <b>20+ brand partners</b> including Samsung, Apple, HP, Google and Lenovo across a catalogue of <b>50K+ active SKUs</b></li><li><b>Project Midnight (Shopfront to Shopify):</b> part of the replatform team. The live site kept trading with <b>no loss of traffic across ~3M weekly visits</b>, backed by <b>300+</b> UI/UX, search, logistics, inventory and internal-system tests</li><li><b>Site search:</b> tested on-site search against <b>7,000+ queries</b>, then built an API-driven audit that scores <b>30-40K search terms</b> in a single run for category fit and ranking</li><li><b>Launches:</b> led content for the iPhone 18 (<b>~€1.1M in the first 42 hours</b>) and Galaxy S26 (~€20K in 42 hours): banners, custom widgets and product descriptions</li><li><b>Product pages:</b> custom HTML/CSS description blocks for Flashforge, Insta360, Instax, WHOOP, Nex and ROG ranges and for Acer, HP, Lenovo, ASUS and Gigabyte laptop launches; leading the project to optimise body HTML site-wide</li><li>Brought in the promotions application behind every discount across the site; promoted from contract to full-time within two months</li></ul></article>
+<article class="x-card r d1" id="x-r2"><div class="x-meta"><div><h3>Account Manager, E-commerce &amp; SEO</h3><div class="x-co">Castle Kevin Digital · Dublin · Jan - May 2025</div></div><span class="x-pill">Work</span></div><ul><li>Led the agency's own website revamp on WordPress, from full audit and wireframes to page layouts and content</li><li>Owned the SEO strategy end to end (front-end, back-end, technical) with GA4, Search Console, SEMrush, Screaming Frog and Ahrefs: <b>+34%</b> organic traffic and <b>+17%</b> lead submissions</li><li>Built Mailchimp retargeting flows for warm audiences: <b>+15%</b> repeat enquiries</li><li>Audited an e-commerce client's site and wrote optimised descriptions across <b>150+ SKUs</b></li></ul></article>
+<article class="x-card r d1" id="x-r3"><div class="x-meta"><div><h3>Marketing Communications Specialist</h3><div class="x-co">Nano Quinn · Mumbai · Jun 2023 - May 2024</div></div><span class="x-pill">Work</span></div><ul><li>Developed growth strategy for a B2B nanotechnology brand: an SEO overhaul took rankings from <b>page 30 to the top 3</b> within a month, with organic traffic <b>+220%</b></li><li>Full SEO and UX revamp of the corporate website, using GA4 audits and user-journey mapping to find friction</li><li>Google Ads and SEO lead generation: <b>5-6 qualified B2B leads a day</b>, including Indian Navy, Asian Paints, Tata Steel and Reliance Industries</li><li>Launched the e-commerce pipeline for a new product (Surface Cleaner) through Amazon, Blinkit and Zepto</li><li>A/B tested landing pages and ad copy for a hospitality client: <b>7+ bookings</b> confirmed in 48 hours</li></ul></article>
+</div></div></section>
 
 <!-- PROCESS -->
 <section id="process">
@@ -829,129 +868,17 @@ a.proj-link:hover,a.proj-link:focus-visible{color:var(--accent);transform:transl
 </section>
 
 <!-- PROJECTS -->
-<section id="projects">
-  <div class="wrap">
-    <div class="proj-header r">
-      <h2 class="proj-hl">Projects &<br/>case studies</h2>
-      <p style="font-size:13px;color:var(--muted);max-width:300px;text-align:right;">Real work. Measurable outcomes.</p>
-    </div>
-    <div class="proj-list">
-
-      <div class="proj-item r">
-        <div>
-          <div class="proj-num">01 · Competitor Intelligence · Self-built</div>
-          <div class="proj-name">Hawkeye - Competitor Price &amp; Promotion Monitor</div>
-          <div class="proj-desc">Tracks what competitors do on their sites: price changes, new promotions and product launches, in one live dashboard with alerts. Every competitor site is built differently (platform, anti-bot protection, data hidden in JSON or plain HTML), so each gets its own custom adapter and the data is normalised into one format. Runs 24/7 or on any schedule, every few hours or daily, with a wider or narrower scope per competitor.</div>
-          <div class="proj-meta">
-            <span class="proj-result">24,392 products tracked · 6 rival retailers · 9,011 price moves seen in 3 months</span>
-            <div class="chips"><span class="chip">Web Scraping</span><span class="chip">Dashboard</span><span class="chip">Alerts</span><span class="chip">Anti-bot Handling</span><span class="chip">Automation</span></div>
-          </div>
-          <figure class="proj-media"><video class="proj-video" src="media/hawkeye-intro.mp4" poster="media/hawkeye-poster.jpg" controls muted loop playsinline preload="metadata"></video><figcaption>Hawkeye in 30 seconds</figcaption></figure>
-        </div>
-        <div class="proj-arrow">↗</div>
-      </div>
-
-      <div class="proj-item r d1">
-        <div>
-          <div class="proj-num">02 · Automation · Self-built</div>
-          <div class="proj-name">Product Builder - GTIN to Shopify-ready product</div>
-          <div class="proj-desc">Builds a product from a single GTIN. Finds source content across countries (often Dutch, Swiss, Australian or NZ sites when a product isn't live in Ireland), flags each match green or yellow for review, builds to the store's category style, and lets you override the reference product. Outputs an import-ready file.</div>
-          <div class="proj-meta">
-            <span class="proj-result">30-50 products per run · green/yellow match flags</span>
-            <div class="chips"><span class="chip">LLM Tooling</span><span class="chip">GTIN Lookup</span><span class="chip">Shopify Import</span><span class="chip">Automation</span></div>
-          </div>
-          
-        </div>
-        <div class="proj-arrow">↗</div>
-      </div>
-
-      <div class="proj-item r d2">
-        <div>
-          <div class="proj-num">03 · Block Building · Self-built</div>
-          <div class="proj-name">PDP Block Builder</div>
-          <div class="proj-desc">Reads a manufacturer's page, or a description pasted in, and lays it out as a finished product description block. Plain HTML and CSS only, with no scripts, so nothing in the theme is touched.</div>
-          <div class="proj-meta">
-            <span class="proj-result">Live tool · private, sign-in required</span>
-            <div class="chips"><span class="chip">HTML/CSS</span><span class="chip">Automation</span><span class="chip">PDP</span><span class="chip">Shopify</span></div>
-          </div>
-          
-        </div>
-        <a class="proj-arrow proj-link" href="https://block-builder-518365662849.europe-west1.run.app" target="_blank" rel="noopener" aria-label="View PDP Block Builder live">↗</a>
-      </div>
-
-      <div class="proj-item r">
-        <div>
-          <div class="proj-num">04 · Data Quality · Self-built</div>
-          <div class="proj-name">Product Data Checker (Lookout)</div>
-          <div class="proj-desc">Compares a product list with the shop export, fills what is missing and flags what needs a decision. Prepares import files and changes nothing in the store.</div>
-          <div class="proj-meta">
-            <span class="proj-result">Live tool · private, sign-in required</span>
-            <div class="chips"><span class="chip">Data Quality</span><span class="chip">Shopify Import</span><span class="chip">Rules-based</span><span class="chip">Automation</span></div>
-          </div>
-          
-        </div>
-        <a class="proj-arrow proj-link" href="https://lookout-518365662849.europe-west1.run.app" target="_blank" rel="noopener" aria-label="View Product Data Checker (Lookout) live">↗</a>
-      </div>
-
-      <div class="proj-item r d2">
-        <div>
-          <div class="proj-num">05 · Audit Tooling · Self-built</div>
-          <div class="proj-name">Category Auditor</div>
-          <div class="proj-desc">Audits a category or any list of SKUs against the store export. Finds products sitting in the wrong category and names the best-fit one, and flags missing fields, wrong data, weak images and thin or empty descriptions, then writes a report and a fully filled fix file ready to import.</div>
-          <div class="proj-meta">
-            <span class="proj-result">About 90,000 products checked for category fit</span>
-            <div class="chips"><span class="chip">Catalogue Quality</span><span class="chip">Category Fit</span><span class="chip">Shopify</span><span class="chip">Automation</span></div>
-          </div>
-          
-        </div>
-        <a class="proj-arrow proj-link" href="https://lookout-518365662849.europe-west1.run.app" target="_blank" rel="noopener" aria-label="View Category Auditor live">↗</a>
-      </div>
-
-      <div class="proj-item r">
-        <div>
-          <div class="proj-num">06 · Audit Tooling · Self-built</div>
-          <div class="proj-name">Shopify Store Auditor</div>
-          <div class="proj-desc">A tool that audits a full Shopify store and flags technical, SEO and CRO weaknesses, turning a slow manual review into an automated health check.</div>
-          <div class="proj-meta">
-            <span class="proj-result">Full-store automated audit</span>
-            <div class="chips"><span class="chip">SEO</span><span class="chip">CRO</span><span class="chip">Automation</span><span class="chip">QA</span></div>
-          </div>
-          
-        </div>
-        <div class="proj-arrow">↗</div>
-      </div>
-
-      <div class="proj-item r d1">
-        <div>
-          <div class="proj-num">07 · Redesign Concept · Self-built</div>
-          <div class="proj-name">Davies Group - Redesign &amp; 3D Bathroom Builder</div>
-          <div class="proj-desc">An unofficial concept for an Irish bathroom retailer, not commissioned. Rebuilt the home page around the real range and prices, then added a 3D builder: pick a shower, bath, vanity, toilet and heating, see the room change and the total update. Drawn entirely in code with three.js, so every product is a real catalogue item.</div>
-          <div class="proj-meta">
-            <span class="proj-result">Before and after · shower room and bath room · live price total</span>
-            <div class="chips"><span class="chip">Concept</span><span class="chip">three.js</span><span class="chip">UX Redesign</span><span class="chip">E-commerce</span></div>
-          </div>
-          <figure class="proj-media"><div class="ba-stage"><img class="ba-after" src="media/davies-after.jpg" alt="After: redesign concept" loading="lazy"><img class="ba-before" src="media/davies-before.jpg" alt="Before: current live site" loading="lazy"><span class="ba-handle"></span><span class="ba-tag ba-tag-b">Before</span><span class="ba-tag ba-tag-a">After</span><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div><figcaption>Davies home page: current site vs concept (drag)</figcaption></figure><figure class="proj-media"><img class="proj-still" src="media/davies-3d-builder.jpg" alt="The 3D bathroom builder" loading="lazy"><figcaption>The 3D bathroom builder</figcaption></figure>
-        </div>
-        <a class="proj-arrow proj-link" href="https://sweet-cendol-8ecddb.netlify.app" target="_blank" rel="noopener" aria-label="View Davies Group - Redesign &amp; 3D Bathroom Builder live">↗</a>
-      </div>
-
-      <div class="proj-item r d2">
-        <div>
-          <div class="proj-num">08 · Redesign Concept · Self-built</div>
-          <div class="proj-name">Sunlighten - Audit &amp; Redesign with a 3D Cabin</div>
-          <div class="proj-desc">An unofficial concept. Audited the live infrared sauna site first (problems list, Lighthouse report, reference research), then redesigned the home, product and checkout pages, with a 3D step-inside viewer for the cabin.</div>
-          <div class="proj-meta">
-            <span class="proj-result">Audit to redesign · home, product and checkout · 3D cabin viewer</span>
-            <div class="chips"><span class="chip">Concept</span><span class="chip">Site Audit</span><span class="chip">Lighthouse</span><span class="chip">three.js</span></div>
-          </div>
-          <figure class="proj-media"><div class="ba-stage"><img class="ba-after" src="media/sunlighten-after.jpg" alt="After: redesign concept" loading="lazy"><img class="ba-before" src="media/sunlighten-before.jpg" alt="Before: current live site" loading="lazy"><span class="ba-handle"></span><span class="ba-tag ba-tag-b">Before</span><span class="ba-tag ba-tag-a">After</span><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div><figcaption>Sunlighten home page: current site vs concept (drag)</figcaption></figure>
-        </div>
-        <div class="proj-arrow">↗</div>
-      </div>
-
-    </div>
-  </div>
-</section>
+<section id="projects" class="x-proj"><div class="wrap"><div class="x-head r"><div><p class="x-eyebrow">Projects</p><h2>Things I do when I'm<br>not in office</h2><div class="x-legend"><span class="x-chip x-c-ai">AI tool</span><span class="x-chip x-c-audit">Audit</span><span class="x-chip x-c-redesign">Redesign concept</span></div></div><p class="x-hint">Colour = type of work. Arrow = opens the live thing.</p></div><div class="x-bento">
+<article class="x-tile x-big x-ai r"><video class="proj-video x-vid" src="media/hawkeye-intro.mp4" poster="media/hawkeye-poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><div class="x-shade"></div><span class="x-chip x-c-ai">AI tool · Self-built</span><div class="x-stat">24,392</div><h3>Hawkeye: competitor price and promotion monitor</h3><p>Tracks price changes, promotions and launches across 6 rival retailers, with 9,011 price moves seen in 3 months, in one live dashboard with alerts. Every competitor site gets its own custom adapter.</p></article>
+<article class="x-tile x-small x-ai r d1"><div class="x-anim pb" aria-hidden="true"><div class="pb-gtin">GTIN 0195949<i></i></div><div class="pb-rows"><div class="pb-row" style="--d:0s"><b></b></div><div class="pb-row" style="--d:.7s"><b></b></div><div class="pb-row" style="--d:1.4s"><b></b></div></div><div class="pb-card"><em></em><u></u><u></u></div></div><span class="x-chip x-c-ai">AI tool</span><h3>Product Builder</h3><p>One GTIN in, a Shopify-ready product out: source content found across countries, green or yellow match flags for review.</p></article>
+<article class="x-tile x-small x-ai r d1"><div class="x-anim pdp" aria-hidden="true"><div class="blk a"></div><div class="blk b"></div><div class="blk c"></div></div><a class="x-arrow x-link x-c-ai" href="https://block-builder-518365662849.europe-west1.run.app" target="_blank" rel="noopener" aria-label="Open PDP Block Builder">↗</a><span class="x-chip x-c-ai">AI tool</span><h3>PDP Block Builder</h3><p>A manufacturer's page in, a finished HTML and CSS description block out. Nothing in the theme is touched.</p></article>
+<article class="x-tile x-third x-audit r"><div class="x-anim ca" aria-hidden="true"><div class="car" style="--i:0"><i></i><b></b><em class="no">✕</em><em class="ok">✓</em></div><div class="car" style="--i:1"><i></i><b></b><em class="no">✕</em><em class="ok">✓</em></div><div class="car" style="--i:2"><i></i><b></b><em class="no">✕</em><em class="ok">✓</em></div><span class="scan"></span></div><a class="x-arrow x-link x-c-audit" href="https://lookout-518365662849.europe-west1.run.app" target="_blank" rel="noopener" aria-label="Open Category Auditor">↗</a><span class="x-chip x-c-audit">Audit</span><h3>Category Auditor</h3><p>Finds products in the wrong category and names the best fit. About 90,000 products checked.</p></article>
+<article class="x-tile x-third x-audit r d1"><div class="x-anim pdk" aria-hidden="true"><div class="pdr" style="--i:0"><b></b><span><u></u><em>✓</em></span></div><div class="pdr" style="--i:1"><b></b><span><u></u><em>✓</em></span></div><div class="pdr" style="--i:2"><b></b><span><u></u><em>✓</em></span></div></div><a class="x-arrow x-link x-c-audit" href="https://lookout-518365662849.europe-west1.run.app" target="_blank" rel="noopener" aria-label="Open Product Data Checker">↗</a><span class="x-chip x-c-audit">Audit</span><h3>Product Data Checker</h3><p>Lookout compares a product list with the shop export, fills gaps and flags decisions.</p></article>
+<article class="x-tile x-third x-audit r d2"><div class="x-anim sa" aria-hidden="true"><svg viewBox="0 0 64 64" width="72" height="72"><circle cx="32" cy="32" r="26" class="trk"/><circle cx="32" cy="32" r="26" class="ring"/></svg><div class="sal"><div style="--i:0"><i></i><b></b></div><div style="--i:1"><i></i><b></b></div><div style="--i:2"><i></i><b></b></div></div></div><span class="x-chip x-c-audit">Audit</span><h3>Shopify Store Auditor</h3><p>A full-store technical, SEO and CRO health check, run automatically.</p></article>
+<article class="x-tile x-wide x-redesign r"><div class="x-txt"><a class="x-arrow x-link x-c-redesign" href="https://sweet-cendol-8ecddb.netlify.app" target="_blank" rel="noopener" aria-label="Open Davies Group concept">↗</a><span class="x-chip x-c-redesign">Redesign concept · Self-built</span><h3>Davies Group: redesign and 3D bathroom builder</h3><p>An unofficial concept, not commissioned. The home page rebuilt around the real range and prices, plus a 3D builder where you pick a shower, bath, vanity, toilet and heating and watch the room and the total change. Drawn entirely in code with three.js.</p></div><div class="x-shots"><figure class="proj-media"><div class="ba-stage"><img class="ba-after" src="media/davies-after.jpg" alt="After: redesign concept" loading="lazy"><img class="ba-before" src="media/davies-before.jpg" alt="Before: current live site" loading="lazy"><span class="ba-handle"></span><span class="ba-tag ba-tag-b">Before</span><span class="ba-tag ba-tag-a">After</span><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div><figcaption>Current site vs concept (drag)</figcaption></figure></div></article>
+<article class="x-tile x-half x-redesign r"><div class="x-fill"><figure class="proj-media"><img class="proj-still" src="media/davies-3d-builder.jpg" alt="The 3D bathroom builder" loading="lazy"><figcaption>The 3D bathroom builder</figcaption></figure></div><a class="x-arrow x-link x-c-redesign" href="https://sweet-cendol-8ecddb.netlify.app" target="_blank" rel="noopener" aria-label="Open 3D bathroom builder">↗</a><span class="x-chip x-c-redesign">3D builder</span><h3>Build your bathroom</h3><p>Pick the products, see the room.</p></article>
+<article class="x-tile x-half x-redesign r d1"><div class="x-fill"><figure class="proj-media"><div class="ba-stage"><img class="ba-after" src="media/sunlighten-after.jpg" alt="After: redesign concept" loading="lazy"><img class="ba-before" src="media/sunlighten-before.jpg" alt="Before: current live site" loading="lazy"><span class="ba-handle"></span><span class="ba-tag ba-tag-b">Before</span><span class="ba-tag ba-tag-a">After</span><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div><figcaption>Current site vs concept (drag)</figcaption></figure></div><span class="x-chip x-c-redesign">Redesign concept</span><h3>Sunlighten: audit and redesign</h3><p>Unofficial concept with a 3D step-inside cabin viewer.</p></article>
+</div></div></section>
 
 <!-- SKILLS -->
 <section id="skills">
@@ -1151,6 +1078,18 @@ document.querySelectorAll('.ba-stage').forEach(s=>{
   r.addEventListener('input',set); set();
 });
 
+// V2: tile glow follows the pointer; timeline year follows the card in view
+document.querySelectorAll('.x-tile').forEach(t=>t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+(()=>{const ys=[...document.querySelectorAll('.x-years div')];if(!ys.length)return;
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ys.forEach(y=>y.classList.toggle('now',y.dataset.for===e.target.id));const ex=document.getElementById('experience');if(ex)ex.dataset.tone=e.target.id.slice(-1)}}),{rootMargin:'-35% 0px -55% 0px'});
+ys.forEach(y=>{const c=document.getElementById(y.dataset.for);if(c)so.observe(c)});})();
+
+// CV buttons open the 'just call me' pop-up instead of downloading
+window.addEventListener('DOMContentLoaded',()=>{const m=document.getElementById('cvm');if(!m)return;const close=()=>m.classList.remove('on');
+document.querySelectorAll('a[download]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();m.classList.add('on');document.getElementById('cvm-go').focus()}));
+document.getElementById('cvm-go').addEventListener('click',close);document.getElementById('cvm-x').addEventListener('click',close);
+m.addEventListener('click',e=>{if(e.target===m)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});});
+
 // FORM
 function doSend(e){
   e.preventDefault();
@@ -1174,5 +1113,6 @@ function doSend(e){
   }).catch(()=>{ btn.textContent='Try again';btn.disabled=false; });
 }
 </script>
+<div class="cvm" id="cvm" role="dialog" aria-modal="true" aria-labelledby="cvm-t"><div class="cvm-box"><div class="e">📞</div><h3 id="cvm-t">A CV? Really?</h3><p>What more do you need to be convinced I can do the job? Skip the PDF and just give me a call. It takes 15 minutes and I'm a lot more fun than a document.</p><a href="#contact" class="btn btn-accent" id="cvm-go">Book a call</a><button class="cvm-x" id="cvm-x" type="button">Fine, maybe later</button></div></div>
 </body>
 </html>
